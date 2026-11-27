@@ -26,12 +26,14 @@ const ICONS = [
 
 export default function WhyChooseSection({ data }: WhyChooseProps) {
   if (!data) return null;
-  const reasons = (data.differentials?.map(r => r.text) || []).map(text =>
-    text === 'Legal liability sits with a registered entity' ? 'Legal liability sits with a registered entity.' : text
-  )
+  const reasons = (data.differentials?.map(r => r.text) || []).map(text => {
+    if (text === 'Legal liability sits with a registered entity') return 'Legal liability sits with a registered entity.'
+    if (/^vetted provider network$/i.test(text)) return 'Vetted Provider Network'
+    return text
+  })
 
   return (
-    <section className={styles.section} id="why-choose" aria-label="Why Choose LET INT US">
+    <section className={styles.section} id="why-choose" aria-label="Why Choose LET Group">
       <div className={styles.inner}>
         <ScrollReveal>
           {data.title && <h2 className={styles.title}>{data.title}</h2>}

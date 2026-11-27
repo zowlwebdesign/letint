@@ -24,7 +24,7 @@ export default function IndustriesSection({ solarImageSrc }: IndustriesSectionPr
         </ScrollReveal>
 
         <ScrollReveal variant="up">
-          <a href="/industrias/energia-solar" className={styles.card}>
+          <a href="/industries/solar-energy" className={styles.card}>
             <div className={styles.photo}>
               <Image
                 src={solarImageSrc}

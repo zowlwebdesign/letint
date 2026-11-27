@@ -38,7 +38,7 @@ export default function HeroSection({ data, solarImage }: HeroProps) {
         ? {
             label: data.primaryCTA.label,
             href: data.primaryCTA.href || '#contact',
-            ariaLabel: `${data.primaryCTA.label} — Consult with LET INT US`,
+            ariaLabel: `${data.primaryCTA.label} — Consult with LET Group`,
           }
         : undefined,
       secondaryCta: data.secondaryCTA?.label
@@ -49,11 +49,11 @@ export default function HeroSection({ data, solarImage }: HeroProps) {
           }
         : undefined,
       image: sanityBg
-        ? { src: sanityBg, alt: 'LET INT US - Specialized Supply Chain Control Tower Operations in Colombia' }
+        ? { src: sanityBg, alt: 'LET Group - Specialized Supply Chain Control Tower Operations in Colombia' }
         : {
             src: '/hero-bg.webp',
             mobileSrc: '/hero-bg-mobile.webp',
-            alt: 'LET INT US - Specialized Supply Chain Control Tower Operations in Colombia',
+            alt: 'LET Group - Specialized Supply Chain Control Tower Operations in Colombia',
           },
       showBadges: true,
     },
@@ -64,7 +64,7 @@ export default function HeroSection({ data, solarImage }: HeroProps) {
       subheadline: 'After-sales, RMA and warranty operations for inverters, batteries (BESS) and solar trackers.',
       primaryCta: {
         label: 'See Solar & Storage solutions',
-        href: '/industrias/energia-solar',
+        href: '/industries/solar-energy',
       },
       image: {
         src: solarSrc,

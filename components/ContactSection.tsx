@@ -52,7 +52,7 @@ export default function ContactSection({ data, corporateData }: ContactProps) {
   }
 
   return (
-    <section className={styles.section} id="contact" aria-label="Contact LET INT US">
+    <section className={styles.section} id="contact" aria-label="Contact LET Group">
       <div className={styles.inner}>
         <ScrollReveal>
           <div className={styles.header}>
@@ -62,9 +62,9 @@ export default function ContactSection({ data, corporateData }: ContactProps) {
         </ScrollReveal>
 
         <div className={styles.layout}>
-          {/* Form Card */}
+          {/* Form (no card) */}
           <ScrollReveal variant="left">
-          <div className={styles.formCard}>
+          <div className={styles.formWrap}>
             <form onSubmit={handleSubmit} className={styles.formGroup} aria-label="Contact and consultation inquiry form">
               <div className={styles.row}>
                 <div className={styles.field}>
@@ -142,7 +142,7 @@ export default function ContactSection({ data, corporateData }: ContactProps) {
                 />
               </div>
 
-              <button type="submit" className={styles.submitBtn} aria-label="Submit inquiry to LET INT US team">
+              <button type="submit" className={styles.submitBtn} aria-label="Submit inquiry to LET Group team">
                 Send Request &rarr;
               </button>
 
@@ -163,11 +163,11 @@ export default function ContactSection({ data, corporateData }: ContactProps) {
           </div>
           </ScrollReveal>
 
-          {/* Info Card */}
+          {/* Info Column (no card) */}
           {corporateData && (
             <ScrollReveal variant="right">
-            <div className={styles.infoCard}>
-              <h3 className={styles.infoTitle}>Corporate Office & Hub</h3>
+            <div className={styles.infoColumn}>
+              <h3 className={styles.infoTitle}>Corporate Office &amp; Hub</h3>
               
               <div className={styles.infoItems}>
                 {/* Head Office */}

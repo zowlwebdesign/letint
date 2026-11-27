@@ -58,7 +58,7 @@ export default function HubSection({ data }: HubProps) {
           <div className={styles.diagramBg}>
             <Image
               src={hubBgUrl || 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=2070&auto=format&fit=crop'}
-              alt="LET INT US Connected Network of Carriers, Warehouses and Customs Brokers"
+              alt="LET Group Connected Network of Carriers, Warehouses and Customs Brokers"
               fill
               sizes="(max-width: 1200px) 100vw, 1200px"
               quality={75}
@@ -141,7 +141,7 @@ export default function HubSection({ data }: HubProps) {
                     <path d="M12 18a6 6 0 0 0 4.24-10.24l-1.41 1.41A4 4 0 0 1 12 16v2z" />
                   </svg>
                 </div>
-                <span className={styles.towerLabel}>{tower?.label || 'LET INT US'}</span>
+                <span className={styles.towerLabel}>{tower?.label || 'LET Group'}</span>
                 <span className={styles.towerSub}>{tower?.subtitle || 'CONTROL TOWER'}</span>
               </div>
             </div>
@@ -152,7 +152,7 @@ export default function HubSection({ data }: HubProps) {
             {/* Top Control Tower Card */}
             <div className={styles.mobileTower}>
               <div className={styles.mobileTowerInner}>
-                <span className={styles.mobileTowerLabel}>{tower?.label || 'LET INT US'}</span>
+                <span className={styles.mobileTowerLabel}>{tower?.label || 'LET Group'}</span>
                 <span className={styles.mobileTowerSub}>{tower?.subtitle || 'CONTROL TOWER'}</span>
               </div>
             </div>

@@ -250,7 +250,7 @@ export default async function PrivacyPage() {
                 <article key={idx} className={styles.sectionItem}>
                   <h2 className={styles.sectionTitle}>{section.title}</h2>
                   <div className={styles.sectionBody}>
-                    <p>{section.content}</p>
+                    <p style={{ whiteSpace: 'pre-line' }}>{section.content}</p>
                   </div>
                 </article>
               ))

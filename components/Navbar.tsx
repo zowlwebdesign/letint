@@ -279,7 +279,7 @@ export default function Navbar({
             <a
               href="/"
               className={styles.logo}
-              aria-label="LET INT US Home — Supply Chain Control Tower"
+              aria-label="LET Group Home — Supply Chain Control Tower"
               onClick={closeMobileMenu}
             >
               {data?.logo ? (

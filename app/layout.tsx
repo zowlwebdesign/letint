@@ -37,12 +37,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL('https://letintl.com'),
     title: {
-      default: 'LET INT US — Importer of Record (IOR) & Supply Chain Control Tower in Colombia',
-      template: '%s | LET INT US',
+      default: 'LET Group — Importer of Record (IOR) & Supply Chain Control Tower in Colombia',
+      template: '%s | LET Group',
     },
     description:
       'Scale your operations in Colombia with one U.S. contract. Dedicated Control Tower for Importer of Record (IOR/EOR), customs clearance, 3PL warehousing, and RETIE compliance.',
-    applicationName: 'LET INT US',
+    applicationName: 'LET Group',
     keywords: [
       'Importer of Record Colombia',
       'IOR Colombia',
@@ -66,9 +66,9 @@ export async function generateMetadata(): Promise<Metadata> {
       'Medical Device Import Colombia',
       'Telecom Equipment Import Colombia',
     ],
-    authors: [{ name: 'LET INT US Corp.', url: 'https://letintl.com' }],
-    creator: 'LET INT US Corp.',
-    publisher: 'LET INT US Corp.',
+    authors: [{ name: 'LET Group', url: 'https://letintl.com' }],
+    creator: 'LET Group',
+    publisher: 'LET Group',
     category: 'Logistics & Supply Chain',
     formatDetection: {
       email: false,
@@ -86,11 +86,11 @@ export async function generateMetadata(): Promise<Metadata> {
       },
     },
     openGraph: {
-      title: 'LET INT US — Importer of Record (IOR) & Supply Chain Control Tower in Colombia',
+      title: 'LET Group — Importer of Record (IOR) & Supply Chain Control Tower in Colombia',
       description:
         'One U.S. contract. Local operations. Freight, customs clearance, IOR/EOR representation, 3PL warehousing, and RETIE compliance in Colombia.',
       url: 'https://letintl.com',
-      siteName: 'LET INT US',
+      siteName: 'LET Group',
       locale: 'en_US',
       alternateLocale: ['es_CO'],
       type: 'website',
@@ -100,13 +100,13 @@ export async function generateMetadata(): Promise<Metadata> {
           width: 1200,
           height: 630,
           type: 'image/webp',
-          alt: 'LET INT US — Supply Chain & Logistics Control Tower in Colombia',
+          alt: 'LET Group — Supply Chain & Logistics Control Tower in Colombia',
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'LET INT US — Importer of Record (IOR) & Supply Chain Control Tower in Colombia',
+      title: 'LET Group — Importer of Record (IOR) & Supply Chain Control Tower in Colombia',
       description:
         'One U.S. contract. Local operations. Freight, customs, IOR/EOR, and warehousing in Colombia.',
       images: [ogImageUrl],
@@ -151,8 +151,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       {
         '@type': 'Corporation',
         '@id': 'https://letintl.com/#organization',
-        name: 'LET INT US',
-        legalName: 'LET INT US Corp.',
+        name: 'LET Group',
+        legalName: 'LET LOGISTICS INTERNATIONAL LLC',
         alternateName: ['LET International US', 'Grupo LET', 'LET Logistics', 'LET Pro'],
         url: 'https://letintl.com',
         logo: logoUrl,
@@ -219,7 +219,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         '@type': 'WebSite',
         '@id': 'https://letintl.com/#website',
         url: 'https://letintl.com',
-        name: 'LET INT US',
+        name: 'LET Group',
         alternateName: 'LET International US — Supply Chain & IOR Services in Colombia',
         publisher: { '@id': 'https://letintl.com/#organization' },
         inLanguage: ['en-US', 'es-CO'],
@@ -286,7 +286,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             name: 'What is an Importer of Record (IOR) in Colombia?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'An Importer of Record (IOR) is the legally registered entity in Colombia responsible for ensuring imported shipments comply with local customs regulations, paying duties and tariffs, and managing filing documentation. LET INT US acts as your IOR, enabling you to import goods without creating a costly local Colombian subsidiary.',
+              text: 'An Importer of Record (IOR) is the legally registered entity in Colombia responsible for ensuring imported shipments comply with local customs regulations, paying duties and tariffs, and managing filing documentation. LET Group acts as your IOR, enabling you to import goods without creating a costly local Colombian subsidiary.',
             },
           },
           {
@@ -299,18 +299,18 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           },
           {
             '@type': 'Question',
-            name: 'How does the LET INT US Supply Chain Control Tower model work?',
+            name: 'How does the LET Group Supply Chain Control Tower model work?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'LET INT US selects, orchestrates, manages, and answers for a vetted network of Colombian customs brokers, carriers, 3PL warehouses, and regulatory specialists. You get a single bilingual contact point and unified reporting instead of juggling multiple local vendors.',
+              text: 'LET Group selects, orchestrates, manages, and answers for a vetted network of Colombian customs brokers, carriers, 3PL warehouses, and regulatory specialists. You get a single bilingual contact point and unified reporting instead of juggling multiple local vendors.',
             },
           },
           {
             '@type': 'Question',
-            name: 'Does LET INT US support reverse logistics and warranty repairs?',
+            name: 'Does LET Group support reverse logistics and warranty repairs?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes. LET INT US coordinates warranty and Field Service Logistics (FSL) programs, customer product returns, temporary trade show imports, and compliant re-exportation of equipment back to the origin country.',
+              text: 'Yes. LET Group coordinates warranty and Field Service Logistics (FSL) programs, customer product returns, temporary trade show imports, and compliant re-exportation of equipment back to the origin country.',
             },
           },
         ],
