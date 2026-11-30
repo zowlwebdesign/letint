@@ -134,8 +134,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const gtmId = process.env.NEXT_PUBLIC_GTM_ID
-  const ga4Id = process.env.NEXT_PUBLIC_GA4_ID
+  const gtmId = "GTM-NDGBGWH7"
+  const ga4Id = "G-8YWZV6SBXB"
   const linkedinPartnerId = process.env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID
 
   let settings: any = null
