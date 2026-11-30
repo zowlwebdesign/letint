@@ -134,8 +134,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const gtmId = "GTM-NDGBGWH7"
-  const ga4Id = "G-8YWZV6SBXB"
+  const gtmId = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-MZX7TCSS'
   const linkedinPartnerId = process.env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID
 
   let settings: any = null
@@ -429,26 +428,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               src={`https://px.ads.linkedin.com/collect/?pid=${linkedinPartnerId}&fmt=gif`}
             />
           </noscript>
-        )}
-        {ga4Id && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}
-              strategy="afterInteractive"
-            />
-            <Script
-              id="google-analytics"
-              strategy="afterInteractive"
-              dangerouslySetInnerHTML={{
-                __html: `
-                  window.dataLayer = window.dataLayer || [];
-                  function gtag(){dataLayer.push(arguments);}
-                  gtag('js', new Date());
-                  gtag('config', '${ga4Id}', { page_path: window.location.pathname });
-                `,
-              }}
-            />
-          </>
         )}
         {linkedinPartnerId && (
           <Script
