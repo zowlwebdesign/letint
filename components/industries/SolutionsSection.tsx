@@ -170,7 +170,7 @@ export default function SolutionsSection({ data, lang, title, intro, customCard,
                         </dd>
                       </div>
                       <div className={styles.ctaRow}>
-                        <SolutionCta slug={item.slug} number={item.number} className={styles.solutionCta}>
+                        <SolutionCta slug={item.slug} number={item.number} solutionTitle={item.title} className={styles.solutionCta}>
                           <span>{labels.cta}</span>
                           <ArrowIcon />
                         </SolutionCta>

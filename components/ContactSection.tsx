@@ -3,6 +3,8 @@
 import { useState } from 'react'
 import styles from './ContactSection.module.css'
 import ScrollReveal from './ScrollReveal'
+import { pushGTMEvent } from '../lib/gtm'
+import { getCurrentLanguage } from '../lib/language'
 
 interface ContactProps {
   data?: {
@@ -46,7 +48,14 @@ export default function ContactSection({ data, corporateData }: ContactProps) {
     setStatus('Sending...')
     try {
       const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) })
-      if (res.ok) { setStatus('Sent! We will reply within one business day.'); setForm({ fullName: '', companyName: '', email: '', originCountry: '', service: '', message: '' }) }
+      if (res.ok) {
+        pushGTMEvent('form_submit_home', {
+          form_location: 'home',
+          language: getCurrentLanguage(),
+        })
+        setStatus('Sent! We will reply within one business day.')
+        setForm({ fullName: '', companyName: '', email: '', originCountry: '', service: '', message: '' })
+      }
       else setStatus('Something went wrong. Please email us directly.')
     } catch { setStatus('Network error. Please try again.') }
   }

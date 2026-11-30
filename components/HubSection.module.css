@@ -395,37 +395,32 @@
   }
 }
 
-/* ─── Process Steps Accordion (Desplegables) ─── */
+/* ─── Process Steps Accordion (Cardless Hairline List) ─── */
 .accordionContainer {
-  margin-top: 36px;
+  margin-top: 48px;
   width: 100%;
 }
 
 .accordionList {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  max-width: 900px;
+  max-width: 920px;
   margin: 0 auto;
+  border-top: 1px solid #dbe2ec;
 }
 
 .accordionItem {
-  background: #ffffff;
-  border-radius: 14px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-  overflow: hidden;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+  background: transparent;
+  border-bottom: 1px solid #dbe2ec;
+  transition: border-color 0.25s ease;
 }
 
 .accordionItem:hover {
-  border-color: rgba(0, 180, 255, 0.25);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  border-bottom-color: rgba(0, 180, 255, 0.4);
 }
 
 .accordionItem.itemOpen {
-  border-color: rgba(0, 180, 255, 0.45);
-  box-shadow: 0 6px 24px rgba(0, 180, 255, 0.1);
+  border-bottom-color: rgba(0, 180, 255, 0.5);
 }
 
 .accordionHeader {
@@ -433,17 +428,16 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 24px;
+  padding: 22px 4px;
   background: transparent;
   border: none;
   cursor: pointer;
   text-align: left;
   gap: 16px;
-  transition: background 0.2s ease;
 }
 
-.accordionHeader:hover {
-  background: rgba(0, 180, 255, 0.02);
+.accordionHeader:hover .stepTitle {
+  color: #0284c7;
 }
 
 .headerLeft {
@@ -539,7 +533,7 @@
 }
 
 .descWrapper {
-  padding: 0 24px 20px 72px;
+  padding: 0 4px 22px 52px;
 }
 
 .stepDesc {

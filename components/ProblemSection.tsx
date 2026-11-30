@@ -38,24 +38,30 @@ export default function ProblemSection({ data }: ProblemProps) {
   return (
     <section className={styles.section} id="problem" aria-label="Colombia Supply Chain Challenges">
       <div className={styles.inner}>
-        <ScrollReveal>
-          {data.title && <h2 className={styles.title}>{data.title}</h2>}
-          {data.subtitle && <p className={styles.subtitle}>{data.subtitle}</p>}
-        </ScrollReveal>
+        <div className={styles.splitLayout}>
+          <ScrollReveal>
+            <div className={styles.headerCol}>
+              {data.title && <h2 className={styles.title}>{data.title}</h2>}
+              {data.subtitle && <p className={styles.subtitle}>{data.subtitle}</p>}
+            </div>
+          </ScrollReveal>
 
-        {cards.length > 0 && (
-          <div className={styles.grid}>
-            {cards.map((card, i) => (
-              <ScrollReveal key={i} variant="up" delay={i * 100} className={styles.cardReveal}>
-                <div className={styles.card}>
-                  <div className={styles.cardIcon}>{ICONS[i % ICONS.length]}</div>
-                  <h3 className={styles.cardTitle}>{card.title}</h3>
-                  <p className={styles.cardDesc}>{card.description}</p>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        )}
+          {cards.length > 0 && (
+            <div className={styles.list}>
+              {cards.map((card, i) => (
+                <ScrollReveal key={i} variant="up" delay={i * 90}>
+                  <div className={styles.row}>
+                    <div className={styles.rowIcon}>{ICONS[i % ICONS.length]}</div>
+                    <div className={styles.rowBody}>
+                      <h3 className={styles.rowTitle}>{card.title}</h3>
+                      <p className={styles.rowDesc}>{card.description}</p>
+                    </div>
+                  </div>
+                </ScrollReveal>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </section>
   )

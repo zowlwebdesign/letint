@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react'
 import styles from './SolarContactForm.module.css'
 import ScrollReveal from '../ScrollReveal'
 import { trackEvent, trackLinkedInConversion } from '../../lib/analytics'
+import { pushGTMEvent } from '../../lib/gtm'
+import { getCurrentLanguage } from '../../lib/language'
 import { SOLUTION_FORM_VALUES } from '../../lib/solar-data'
 import { SOLUTION_SELECT_EVENT } from './SolutionCta'
 
@@ -168,10 +170,23 @@ export default function SolarContactForm({
 
       setSubmitted(true)
 
-      // Fire Analytics Events
+      const currentLang = getCurrentLanguage()
+
+      // Fire Analytics & GTM Events
+      pushGTMEvent('form_submit_solar', {
+        form_location: isCampaign ? 'solar_campaign' : 'solar_industry',
+        solution_selected: formData.solucionInteres,
+        language: currentLang,
+      })
+
+      pushGTMEvent('brochure_download', {
+        language: currentLang,
+        delivery_method: 'email_resend',
+      })
+
       trackEvent('lead_form_submit', {
         industry: 'solar',
-        language: lang,
+        language: currentLang,
         form_variant: variant,
         solution_interest: formData.solucionInteres,
         product_type: 'not_specified',

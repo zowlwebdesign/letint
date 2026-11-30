@@ -5,6 +5,8 @@ import Image from 'next/image'
 import styles from './HeroSection.module.css'
 import carousel from './HeroCarousel.module.css'
 import { trackEvent } from '../lib/analytics'
+import { pushGTMEvent } from '../lib/gtm'
+import { getCurrentLanguage } from '../lib/language'
 
 export interface HeroSlideCta {
   label: string
@@ -165,9 +167,12 @@ export default function HeroCarousel({ slides, intervalMs = 7000 }: HeroCarousel
                       href={slide.primaryCta.href}
                       className={styles.btnPrimary}
                       aria-label={slide.primaryCta.ariaLabel}
-                      onClick={() =>
+                      onClick={() => {
+                        if (/talk to an expert/i.test(slide.primaryCta?.label || '')) {
+                          pushGTMEvent('click_talk_to_expert', { language: getCurrentLanguage() })
+                        }
                         trackEvent('hero_slide_cta', { slide: slide.id, cta: 'primary', href: slide.primaryCta?.href || '' })
-                      }
+                      }}
                     >
                       {slide.primaryCta.label}
                     </a>
@@ -177,6 +182,11 @@ export default function HeroCarousel({ slides, intervalMs = 7000 }: HeroCarousel
                       href={slide.secondaryCta.href}
                       className={styles.btnSecondary}
                       aria-label={slide.secondaryCta.ariaLabel}
+                      onClick={() => {
+                        if (/talk to an expert/i.test(slide.secondaryCta?.label || '')) {
+                          pushGTMEvent('click_talk_to_expert', { language: getCurrentLanguage() })
+                        }
+                      }}
                     >
                       {slide.secondaryCta.label}
                     </a>

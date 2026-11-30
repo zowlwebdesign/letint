@@ -10,48 +10,62 @@
   padding: 0 var(--container-pad);
 }
 
+.splitLayout {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.headerCol {
+  position: sticky;
+  top: 100px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #0284c7;
+  margin-bottom: 14px;
+}
+
 .title {
   font-size: clamp(1.8rem, 3vw, 2.4rem);
   font-weight: 800;
   color: var(--color-bg-dark);
-  margin-bottom: 32px;
-  line-height: 1.2;
+  line-height: 1.18;
   letter-spacing: -0.02em;
+  margin: 0;
 }
 
+/* ─── Cardless Two-Column Hairline List ─── */
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px 24px;
-  align-items: stretch;
-}
-
-.grid > * {
-  height: 100%;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 36px;
+  border-top: 1px solid #dbe2ec;
 }
 
 .itemReveal {
-  height: 100%;
   display: flex;
 }
 
 .item {
-  height: 100%;
   width: 100%;
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 18px 20px;
-  border-radius: 12px;
-  border: 1px solid transparent;
-  transition: background 0.25s, border-color 0.25s, transform 0.25s cubic-bezier(0.16,1,0.3,1);
+  padding: 22px 0;
+  border-bottom: 1px solid #dbe2ec;
+  transition: padding-left 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: default;
 }
 
 .item:hover {
-  background: #f5f7fa;
-  border-color: rgba(0,180,255,0.14);
-  transform: translateX(4px);
+  padding-left: 6px;
 }
 
 .item:hover .icon {
@@ -59,24 +73,37 @@
 }
 
 .icon {
-  color: #2563eb;
+  color: #0284c7;
   display: flex;
   flex-shrink: 0;
-  transition: color 0.25s;
+  transition: color 0.2s ease;
 }
 
 .text {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--color-bg-dark);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 @media (max-width: 900px) {
-  .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .title { font-size: 1.8rem; }
+  .splitLayout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .headerCol {
+    position: static;
+  }
+  .title {
+    font-size: 1.8rem;
+  }
 }
 
 @media (max-width: 600px) {
-  .grid { grid-template-columns: 1fr; }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .item:hover {
+    padding-left: 0;
+  }
 }

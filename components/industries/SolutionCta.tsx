@@ -1,12 +1,15 @@
 'use client'
 
 import { trackEvent } from '../../lib/analytics'
+import { pushGTMEvent } from '../../lib/gtm'
+import { getCurrentLanguage } from '../../lib/language'
 
 export const SOLUTION_SELECT_EVENT = 'solar:select-solution'
 
 interface SolutionCtaProps {
   slug?: string
   number?: string
+  solutionTitle?: string
   className?: string
   children: React.ReactNode
   /** Form section to scroll to */
@@ -18,10 +21,17 @@ interface SolutionCtaProps {
  * The href works without JS (?solution=<slug>#contacto); with JS it keeps the
  * current UTM parameters, tells the form which solution was chosen and scrolls.
  */
-export default function SolutionCta({ slug, number, className, children, target = 'contacto' }: SolutionCtaProps) {
+export default function SolutionCta({ slug, number, solutionTitle, className, children, target = 'contacto' }: SolutionCtaProps) {
   const href = slug ? `?solution=${slug}#${target}` : `#${target}`
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (slug && solutionTitle) {
+      pushGTMEvent('click_check_feasibility', {
+        solution_name: solutionTitle,
+        language: getCurrentLanguage(),
+      })
+    }
+
     const el = document.getElementById(target)
     if (!el) return
     e.preventDefault()

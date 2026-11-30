@@ -54,11 +54,11 @@ export default function CredibilitySection({ data }: CredibilityProps) {
         {cards.length > 0 && (
           <div className={styles.grid}>
             {cards.map((card, i) => (
-              <ScrollReveal key={i} variant="up" delay={i * 90} className={styles.cardReveal}>
-                <div className={styles.card}>
-                  <div className={styles.cardIcon}>{ICONS[i % ICONS.length]}</div>
-                  <h3 className={styles.cardTitle}>{card.title}</h3>
-                  <p className={styles.cardDesc}>{card.description}</p>
+              <ScrollReveal key={i} variant="up" delay={i * 80} className={styles.itemReveal}>
+                <div className={styles.item}>
+                  <div className={styles.itemIcon}>{ICONS[i % ICONS.length]}</div>
+                  <h3 className={styles.itemTitle}>{card.title}</h3>
+                  <p className={styles.itemDesc}>{card.description}</p>
                 </div>
               </ScrollReveal>
             ))}

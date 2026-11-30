@@ -24,20 +24,20 @@ export default function IndustriesSection({ solarImageSrc }: IndustriesSectionPr
         </ScrollReveal>
 
         <ScrollReveal variant="up">
-          <a href="/industries/solar-energy" className={styles.card}>
+          <a href="/industries/solar-energy" className={styles.showcase}>
             <div className={styles.photo}>
               <Image
                 src={solarImageSrc}
                 alt="Technician servicing installed solar equipment on site"
                 fill
-                sizes="(max-width: 900px) 100vw, 480px"
+                sizes="(max-width: 900px) 100vw, 520px"
                 className={styles.photoImg}
               />
             </div>
             <div className={styles.body}>
-              <span className={styles.badge}>Solar &amp; Storage</span>
-              <h3 className={styles.cardTitle}>When an inverter fails, the replacement is already in Colombia.</h3>
-              <p className={styles.cardText}>
+              <span className={styles.eyebrow}>Solar &amp; Storage</span>
+              <h3 className={styles.showcaseTitle}>When an inverter fails, the replacement is already in Colombia.</h3>
+              <p className={styles.showcaseText}>
                 After-sales, RMA and warranty operations for inverters, batteries (BESS) and solar trackers, without a
                 local entity and without depending on a distributor.
               </p>
@@ -45,7 +45,7 @@ export default function IndustriesSection({ solarImageSrc }: IndustriesSectionPr
                 {solarDataEn.solutions.map((sol) => (
                   <li key={sol.slug}>
                     <span className={styles.solNumber}>{sol.number}</span>
-                    {sol.title}
+                    <span>{sol.title}</span>
                   </li>
                 ))}
               </ul>

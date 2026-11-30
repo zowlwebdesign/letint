@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from 'react'
 import styles from './Navbar.module.css'
 import { urlForImage } from '../sanity/lib/image'
 import { getCurrentLanguage, setLanguage, type Language } from '../lib/language'
+import { pushGTMEvent } from '../lib/gtm'
 import { looksSpanish } from '../lib/english-guard'
 import { solarDataEn } from '../lib/solar-data'
 
@@ -454,7 +455,10 @@ export default function Navbar({
               href={isIndustry ? '#contacto' : '#contact'}
               className={`${styles.navCta} ${isIndustry ? styles.navCtaGold : ''}`}
               aria-label="Talk to an Expert - Start Your Operations in Colombia"
-              onClick={(e) => handleAnchorClick(e, isIndustry ? '#contacto' : '#contact')}
+              onClick={(e) => {
+                pushGTMEvent('click_talk_to_expert', { language: currentLang })
+                handleAnchorClick(e, isIndustry ? '#contacto' : '#contact')
+              }}
             >
               <span className={styles.navCtaFull}>
                 Talk to an Expert
@@ -622,6 +626,7 @@ export default function Navbar({
               href={isIndustry ? '#contacto' : '#contact'}
               className={`${styles.drawerCta} ${isIndustry ? styles.drawerCtaGold : ''}`}
               onClick={(e) => {
+                pushGTMEvent('click_talk_to_expert', { language: currentLang })
                 handleAnchorClick(e, isIndustry ? '#contacto' : '#contact')
                 closeMobileMenu()
               }}

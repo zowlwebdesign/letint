@@ -1,18 +1,7 @@
 .section {
   padding: var(--section-y) 0;
-  background-color: #f5f7fa;
+  background-color: #f8fafc;
   position: relative;
-  overflow: hidden;
-}
-
-.section::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: var(--container-pad);
-  right: var(--container-pad);
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(0,180,255,0.3), transparent);
 }
 
 .inner {
@@ -25,97 +14,106 @@
   font-size: clamp(1.8rem, 3vw, 2.4rem);
   font-weight: 800;
   color: var(--color-bg-dark);
-  margin-bottom: 32px;
-  line-height: 1.2;
+  margin-bottom: 40px;
+  line-height: 1.18;
   letter-spacing: -0.02em;
+  max-width: 620px;
 }
 
+/* ─── 2x2 Cardless Architectural Grid ─── */
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-  align-items: stretch;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid #dbe2ec;
 }
 
-.grid > * {
-  height: 100%;
-}
-
-.cardReveal {
+.itemReveal {
   height: 100%;
   display: flex;
   flex-direction: column;
 }
 
-.card {
+.item {
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: #fff;
-  border-radius: 14px;
-  padding: 28px 24px;
-  border: 1px solid rgba(0,0,0,0.04);
-  box-shadow: var(--shadow-card);
-  transition: transform 0.3s cubic-bezier(0.16,1,0.3,1),
-              box-shadow 0.3s ease,
-              border-color 0.3s ease;
-  cursor: default;
+  padding: 36px 36px 36px 0;
+  border-bottom: 1px solid #dbe2ec;
+  border-right: 1px solid #dbe2ec;
+  transition: background-color 0.25s ease;
 }
 
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-card-hover);
-  border-color: rgba(0,180,255,0.18);
+.itemReveal:nth-child(even) .item {
+  padding-left: 36px;
+  padding-right: 0;
+  border-right: none;
 }
 
-.card:hover .cardIcon {
+.itemIcon {
+  color: #0284c7;
+  display: inline-flex;
+  margin-bottom: 20px;
+  transition: color 0.2s ease;
+}
+
+.item:hover .itemIcon {
   color: var(--color-accent);
 }
 
-.cardIcon {
-  color: #2563eb;
-  margin-bottom: 22px;
-  display: flex;
-  transition: color 0.25s;
-}
-
-.cardTitle {
-  font-size: 14px;
+.itemTitle {
+  font-size: 17px;
   font-weight: 800;
   color: var(--color-bg-dark);
   margin-bottom: 10px;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 
-.cardDesc {
-  font-size: 13px;
+.itemDesc {
+  font-size: 14.5px;
   color: var(--color-text-secondary);
   line-height: 1.65;
   flex-grow: 1;
+  margin: 0;
 }
 
-.cardLinked {
+.itemLinked {
   cursor: pointer;
   text-decoration: none;
   color: inherit;
 }
 
-.cardLink {
-  margin-top: 14px;
-  font-size: 13px;
-  font-weight: 700;
-  color: #2563eb;
+.itemLinked:hover {
+  background-color: rgba(0, 180, 255, 0.03);
 }
 
-.cardLinked:hover .cardLink,
-.cardLinked:focus-visible .cardLink {
+.itemLink {
+  margin-top: 18px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0284c7;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap 0.2s ease;
+}
+
+.itemLinked:hover .itemLink,
+.itemLinked:focus-visible .itemLink {
+  gap: 10px;
   text-decoration: underline;
 }
 
-@media (max-width: 900px) {
-  .grid { grid-template-columns: repeat(2, 1fr); }
-  .title { font-size: 1.8rem; }
-}
-@media (max-width: 560px) {
-  .grid { grid-template-columns: 1fr; }
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .title {
+    font-size: 1.8rem;
+    margin-bottom: 28px;
+  }
+  .item,
+  .itemReveal:nth-child(even) .item {
+    padding: 26px 0;
+    border-right: none;
+  }
 }

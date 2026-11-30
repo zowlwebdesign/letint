@@ -28,8 +28,8 @@ const ICONS = [
   </svg>,
 ]
 
-// Warranty programs are the Solar & Storage offer: link that card even if the CMS has no link yet
-const SOLAR_LANDING = '/industrias/energia-solar'
+// Warranty programs are the Solar & Storage offer: link that item even if the CMS has no link yet
+const SOLAR_LANDING = '/industries/solar-energy'
 function cardLink(card: { title: string; linkUrl?: string }): string | undefined {
   if (card.linkUrl) return card.linkUrl
   return /warrant/i.test(card.title || '') ? SOLAR_LANDING : undefined
@@ -49,16 +49,16 @@ export default function AudienceSection({ data }: AudienceProps) {
         {cards.length > 0 && (
           <div className={styles.grid}>
             {cards.map((card, i) => (
-              <ScrollReveal key={i} variant="scale" delay={i * 80} className={styles.cardReveal}>
+              <ScrollReveal key={i} variant="up" delay={i * 70} className={styles.itemReveal}>
                 {(() => {
                   const href = cardLink(card)
                   const content = (
                     <>
-                      <div className={styles.cardIcon}>{ICONS[i % ICONS.length]}</div>
-                      <h3 className={styles.cardTitle}>{card.title}</h3>
-                      <p className={styles.cardDesc}>{card.description}</p>
+                      <div className={styles.itemIcon}>{ICONS[i % ICONS.length]}</div>
+                      <h3 className={styles.itemTitle}>{card.title}</h3>
+                      <p className={styles.itemDesc}>{card.description}</p>
                       {href && (
-                        <span className={styles.cardLink}>
+                        <span className={styles.itemLink}>
                           {card.linkText || (href === SOLAR_LANDING ? 'See Solar & Storage' : 'Learn more')}{' '}
                           <span aria-hidden="true">&rarr;</span>
                         </span>
@@ -66,11 +66,11 @@ export default function AudienceSection({ data }: AudienceProps) {
                     </>
                   )
                   return href ? (
-                    <a href={href} className={`${styles.card} ${styles.cardLinked}`}>
+                    <a href={href} className={`${styles.item} ${styles.itemLinked}`}>
                       {content}
                     </a>
                   ) : (
-                    <div className={styles.card}>{content}</div>
+                    <div className={styles.item}>{content}</div>
                   )
                 })()}
               </ScrollReveal>

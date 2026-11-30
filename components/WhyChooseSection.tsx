@@ -35,22 +35,26 @@ export default function WhyChooseSection({ data }: WhyChooseProps) {
   return (
     <section className={styles.section} id="why-choose" aria-label="Why Choose LET Group">
       <div className={styles.inner}>
-        <ScrollReveal>
-          {data.title && <h2 className={styles.title}>{data.title}</h2>}
-        </ScrollReveal>
+        <div className={styles.splitLayout}>
+          <ScrollReveal>
+            <div className={styles.headerCol}>
+              {data.title && <h2 className={styles.title}>{data.title}</h2>}
+            </div>
+          </ScrollReveal>
 
-        {reasons.length > 0 && (
-          <div className={styles.grid}>
-            {reasons.map((reason, i) => (
-              <ScrollReveal key={i} variant="left" delay={i * 70} className={styles.itemReveal}>
-                <div className={styles.item}>
-                  <div className={styles.icon}>{ICONS[i % ICONS.length]}</div>
-                  <span className={styles.text}>{reason}</span>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        )}
+          {reasons.length > 0 && (
+            <div className={styles.grid}>
+              {reasons.map((reason, i) => (
+                <ScrollReveal key={i} variant="up" delay={i * 60} className={styles.itemReveal}>
+                  <div className={styles.item}>
+                    <div className={styles.icon}>{ICONS[i % ICONS.length]}</div>
+                    <span className={styles.text}>{reason}</span>
+                  </div>
+                </ScrollReveal>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </section>
   )

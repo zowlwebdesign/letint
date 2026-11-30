@@ -10,97 +10,115 @@
   padding: 0 var(--container-pad);
 }
 
+.splitLayout {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.headerCol {
+  position: sticky;
+  top: 100px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #0284c7;
+  margin-bottom: 14px;
+}
+
 .title {
-  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-size: clamp(1.8rem, 3vw, 2.45rem);
   font-weight: 800;
   color: var(--color-bg-dark);
-  margin-bottom: 14px;
-  max-width: 700px;
-  line-height: 1.2;
+  margin-bottom: 18px;
+  line-height: 1.15;
   letter-spacing: -0.02em;
   white-space: pre-line;
 }
 
 .subtitle {
-  font-size: 15px;
+  font-size: 15.5px;
   color: var(--color-text-secondary);
-  margin-bottom: 36px;
-  max-width: 640px;
   white-space: pre-line;
-  line-height: 1.65;
+  line-height: 1.7;
+  max-width: 460px;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  align-items: stretch;
-}
-
-.grid > * {
-  height: 100%;
-}
-
-.cardReveal {
-  height: 100%;
+/* ─── Cardless Editorial Hairline Rows ─── */
+.list {
   display: flex;
   flex-direction: column;
+  border-top: 1px solid #dbe2ec;
 }
 
-.card {
-  height: 100%;
+.row {
   display: flex;
-  flex-direction: column;
-  background: #f5f7fa;
-  border-radius: 14px;
-  padding: 28px 24px;
-  border: 1px solid rgba(0,0,0,0.04);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              background 0.3s ease,
-              border-color 0.3s ease;
-  cursor: default;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 28px 0;
+  border-bottom: 1px solid #dbe2ec;
+  transition: padding-left 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.card:hover {
-  background: #fff;
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-card-hover);
-  border-color: rgba(0, 180, 255, 0.18);
+.row:hover {
+  padding-left: 8px;
 }
 
-.card:hover .cardIcon {
+.rowIcon {
+  color: #0284c7;
+  display: inline-flex;
+  flex-shrink: 0;
+  padding-top: 2px;
+  transition: color 0.2s ease;
+}
+
+.row:hover .rowIcon {
   color: var(--color-accent);
 }
 
-.cardIcon {
-  color: #2563eb;
-  margin-bottom: 20px;
-  display: flex;
-  transition: color 0.25s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+.rowBody {
+  flex: 1;
 }
 
-.cardTitle {
-  font-size: 14px;
+.rowTitle {
+  font-size: 16px;
   font-weight: 700;
   color: var(--color-bg-dark);
-  margin-bottom: 8px;
-  line-height: 1.4;
+  margin-bottom: 6px;
+  line-height: 1.35;
 }
 
-.cardDesc {
-  font-size: 13px;
+.rowDesc {
+  font-size: 14px;
   color: var(--color-text-secondary);
   line-height: 1.65;
-  flex-grow: 1;
+  margin: 0;
 }
 
 @media (max-width: 900px) {
-  .grid { grid-template-columns: repeat(2, 1fr); }
+  .splitLayout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .headerCol {
+    position: static;
+  }
   .title { white-space: normal; }
-  .subtitle { white-space: normal; }
+  .subtitle { white-space: normal; max-width: 100%; }
 }
+
 @media (max-width: 560px) {
-  .grid { grid-template-columns: 1fr; }
+  .row {
+    gap: 16px;
+    padding: 22px 0;
+  }
+  .row:hover {
+    padding-left: 0;
+  }
 }

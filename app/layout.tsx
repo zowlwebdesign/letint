@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import Script from 'next/script'
+import { GoogleTagManager } from '@next/third-parties/google'
 import './globals.css'
 import { client } from '../sanity/lib/client'
 import { SITE_SETTINGS_QUERY } from '../sanity/lib/queries'
 import { urlForImage } from '../sanity/lib/image'
 import GoogleTranslateScript from '../components/GoogleTranslateScript'
 import CookieConsentBanner from '../components/CookieConsentBanner'
+
 
 const inter = Inter({
   subsets: ['latin'],
@@ -320,6 +322,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html lang="en" className={inter.variable}>
+      <GoogleTagManager gtmId={gtmId} />
       <head>
         <link rel="preconnect" href="https://cdn.sanity.io" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://cdn.sanity.io" />
@@ -426,19 +429,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               src={`https://px.ads.linkedin.com/collect/?pid=${linkedinPartnerId}&fmt=gif`}
             />
           </noscript>
-        )}
-        {gtmId && (
-          <Script
-            id="google-tag-manager"
-            strategy="afterInteractive"
-            dangerouslySetInnerHTML={{
-              __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'dataLayer','${gtmId}');`,
-            }}
-          />
         )}
         {ga4Id && (
           <>

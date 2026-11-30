@@ -128,23 +128,23 @@ export default function ServicesSection({ data }: ServiceProps) {
         )}
 
 
-        {/* Standard services grid */}
+        {/* Standard services grid (cardless) */}
         <div className={styles.grid}>
           {standards.map((svc, i) => (
-            <ScrollReveal key={i} variant="up" delay={i * 80} className={styles.cardReveal}>
-              <div className={styles.card}>
-                <div className={styles.cardIcon}>{SVC_ICONS[i % SVC_ICONS.length]}</div>
-                <h3 className={styles.cardTitle}>{svc.title}</h3>
-                <p className={styles.cardDesc}>
+            <ScrollReveal key={i} variant="up" delay={i * 70} className={styles.itemReveal}>
+              <div className={styles.serviceItem}>
+                <div className={styles.serviceIcon}>{SVC_ICONS[i % SVC_ICONS.length]}</div>
+                <h3 className={styles.serviceTitle}>{svc.title}</h3>
+                <p className={styles.serviceDesc}>
                   {svc.description?.startsWith('eliable') ? 'R' + svc.description : svc.description}
                 </p>
                 {svc.linkText && (
                   <a 
                     href={svc.linkUrl || '#contact'} 
-                    className={styles.cardLink}
+                    className={styles.serviceLink}
                     aria-label={`${svc.linkText} about ${svc.title}`}
                   >
-                    {svc.linkText}
+                    {svc.linkText} <span aria-hidden="true">&rarr;</span>
                   </a>
                 )}
               </div>
@@ -152,10 +152,10 @@ export default function ServicesSection({ data }: ServiceProps) {
           ))}
         </div>
 
-        {/* Minimalist Call to Action */}
+        {/* Minimalist Call to Action (strip, no card) */}
         {showCta && (
           <ScrollReveal variant="fade" delay={100}>
-            <div className={styles.ctaBox}>
+            <div className={styles.ctaStrip}>
               <div className={styles.ctaText}>
                 {ctaTitle && <h3 className={styles.ctaTitle}>{ctaTitle}</h3>}
                 {ctaDesc && <p className={styles.ctaDesc}>{ctaDesc}</p>}
