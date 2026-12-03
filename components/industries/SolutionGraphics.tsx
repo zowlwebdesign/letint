@@ -57,7 +57,7 @@ export default function SolutionGraphic({ number, lang }: GraphicProps) {
           <text x="106" y="193" fill="#94a3b8" fontSize="8" fontFamily="sans-serif">LOCAL FSL</text>
 
           <circle cx="165" cy="190" r="4" fill="#f59e0b" />
-          <text x="176" y="193" fill="#94a3b8" fontSize="8" fontFamily="sans-serif">{isEs ? 'DIAN RMA' : 'CUSTOMS RMA'}</text>
+          <text x="176" y="193" fill="#94a3b8" fontSize="8" fontFamily="sans-serif">CUSTOMS RMA</text>
 
           {/* Closed Loop Badge */}
           <g transform="translate(45, 250)">

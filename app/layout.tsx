@@ -43,7 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
       template: '%s | LET Group',
     },
     description:
-      'Scale your operations in Colombia with one U.S. contract. Dedicated Control Tower for Importer of Record (IOR/EOR), customs clearance, 3PL warehousing, and RETIE compliance.',
+      'Scale your operations in Colombia with one U.S. contract. Dedicated Control Tower for Importer of Record (IOR/EOR), customs clearance, 3PL warehousing, and RETIE (Colombian Technical Regulation for Electrical Installations) compliance.',
     applicationName: 'LET Group',
     keywords: [
       'Importer of Record Colombia',
@@ -90,7 +90,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: 'LET Group — Importer of Record (IOR) & Supply Chain Control Tower in Colombia',
       description:
-        'One U.S. contract. Local operations. Freight, customs clearance, IOR/EOR representation, 3PL warehousing, and RETIE compliance in Colombia.',
+        'One U.S. contract. Local operations. Freight, customs clearance, IOR/EOR representation, 3PL warehousing, and RETIE (Colombian Technical Regulation for Electrical Installations) compliance in Colombia.',
       url: 'https://letintl.com',
       siteName: 'LET Group',
       locale: 'en_US',

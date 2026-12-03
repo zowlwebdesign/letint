@@ -8,7 +8,7 @@ import styles from './page.module.css'
 export const revalidate = 60
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | LET Group',
+  title: { absolute: 'Terms of Service | LET Group' },
   description:
     'Terms of Service governing the use of LET Group platforms, logistics representation, and regulatory services.',
   alternates: {

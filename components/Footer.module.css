@@ -21,19 +21,31 @@
   margin: 0 auto;
   padding: 0 var(--container-pad);
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
 }
 
 .copy {
   font-size: 13px;
-  color: rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.45);
   line-height: 1.6;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
 }
 
-.links {
-  display: flex;
-  gap: 28px;
+.sep {
+  color: rgba(255,255,255,0.22);
+  user-select: none;
+}
+
+.socialItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .link {

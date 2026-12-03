@@ -18,6 +18,7 @@ interface FormState {
   nombre: string
   empresa: string
   correo: string
+  producto: string
   solucionInteres: string
   entidadLegalColombia: string
   mensaje: string
@@ -36,6 +37,7 @@ export default function SolarContactForm({
     nombre: '',
     empresa: '',
     correo: '',
+    producto: 'Inverters',
     solucionInteres: 'After-sales & warranties',
     entidadLegalColombia: '',
     mensaje: '',
@@ -148,7 +150,7 @@ export default function SolarContactForm({
         mensaje: formData.mensaje,
         aceptaDatos: formData.aceptaDatos,
         paisOrigen: 'Not specified',
-        producto: 'Not specified',
+        producto: formData.producto,
         entidadLegalColombia: formData.entidadLegalColombia,
         certificadoRetie: 'Not specified',
         ...utms,
@@ -189,7 +191,7 @@ export default function SolarContactForm({
         language: currentLang,
         form_variant: variant,
         solution_interest: formData.solucionInteres,
-        product_type: 'not_specified',
+        product_type: formData.producto,
         utm_source: utms.utm_source,
       })
 
@@ -316,7 +318,7 @@ export default function SolarContactForm({
                     </div>
                   </div>
 
-                  {/* Fila 2: [ Correo corporativo * ] | [ Solución de interés * (Select) ] */}
+                  {/* Fila 2: [ Correo corporativo * ] | [ Tipo de producto * ] */}
                   <div className={styles.rowTwo}>
                     <div className={styles.field}>
                       <label htmlFor="correo" className={styles.label}>
@@ -335,6 +337,27 @@ export default function SolarContactForm({
                       {errors.correo && <span className={styles.errorText}>{errors.correo}</span>}
                     </div>
 
+                    <div className={styles.field}>
+                      <label htmlFor="producto" className={styles.label}>
+                        {isEs ? 'Tipo de producto *' : 'Product Type *'}
+                      </label>
+                      <select
+                        id="producto"
+                        name="producto"
+                        value={formData.producto}
+                        onChange={handleChange}
+                        className={styles.select}
+                      >
+                        <option value="Inverters">Inverters</option>
+                        <option value="Energy storage (BESS)">Energy storage (BESS)</option>
+                        <option value="Trackers">Trackers</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Fila 3: [ Solución de interés * ] | [ Entidad legal en Colombia * ] */}
+                  <div className={styles.rowTwo}>
                     <div className={styles.field}>
                       <label htmlFor="solucionInteres" className={styles.label}>
                         {isEs ? 'Solución de interés *' : 'Solution of Interest *'}
@@ -368,31 +391,30 @@ export default function SolarContactForm({
                         </span>
                       )}
                     </div>
-                  </div>
 
-                  {/* Fila 3: Legal Entity in Colombia */}
-                  <div className={styles.field}>
-                    <label htmlFor="entidadLegalColombia" className={styles.label}>
-                      {isEs ? '¿Tiene entidad legal en Colombia? *' : 'Do you have a legal entity in Colombia? *'}
-                    </label>
-                    <select
-                      id="entidadLegalColombia"
-                      name="entidadLegalColombia"
-                      value={formData.entidadLegalColombia}
-                      onChange={handleChange}
-                      className={`${styles.select} ${errors.entidadLegalColombia ? styles.inputError : ''}`}
-                      required
-                    >
-                      <option value="" disabled>
-                        Select an option
-                      </option>
-                      <option value="No">No — LET PRO acts as my local legal &amp; operating arm</option>
-                      <option value="Yes">Yes — we have a local legal entity</option>
-                      <option value="Evaluating">Under evaluation / exploring market entry</option>
-                    </select>
-                    {errors.entidadLegalColombia && (
-                      <span className={styles.errorText}>{errors.entidadLegalColombia}</span>
-                    )}
+                    <div className={styles.field}>
+                      <label htmlFor="entidadLegalColombia" className={styles.label}>
+                        {isEs ? '¿Tiene entidad legal en Colombia? *' : 'Do you have a legal entity in Colombia? *'}
+                      </label>
+                      <select
+                        id="entidadLegalColombia"
+                        name="entidadLegalColombia"
+                        value={formData.entidadLegalColombia}
+                        onChange={handleChange}
+                        className={`${styles.select} ${errors.entidadLegalColombia ? styles.inputError : ''}`}
+                        required
+                      >
+                        <option value="" disabled>
+                          Select an option
+                        </option>
+                        <option value="No">No — LET PRO acts as my local legal &amp; operating arm</option>
+                        <option value="Yes">Yes — we have a local legal entity</option>
+                        <option value="Evaluating">Under evaluation / exploring market entry</option>
+                      </select>
+                      {errors.entidadLegalColombia && (
+                        <span className={styles.errorText}>{errors.entidadLegalColombia}</span>
+                      )}
+                    </div>
                   </div>
 
                   {/* Fila 4: Mensaje o producto específico (Opcional, altura reducida) */}

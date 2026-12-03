@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const ogImageUrl = industryDoc?.seoAndSocial?.ogImageUrl || 'https://letintl.com/images/solar/hero-bess.webp'
 
   return {
-    title,
+    title: { absolute: title },
     description,
     robots: {
       index: true,

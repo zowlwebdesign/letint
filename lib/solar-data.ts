@@ -378,14 +378,14 @@ export const solarDataEs: SolarPageData = {
     callout: {
       title: 'El compromiso ante la aduana lo asume LET PRO',
       description:
-        'LET PRO constituye y responde ante la DIAN por el compromiso de retorno de la parte o el equipo reparado o de reemplazo. El fabricante no necesita entidad local ni garantías aduaneras propias para operar su posventa en Colombia.',
+        'LET PRO constituye y responde ante Colombian Customs por el compromiso de retorno de la parte o el equipo reparado o de reemplazo. El fabricante no necesita entidad local ni garantías aduaneras propias para operar su posventa en Colombia.',
     },
   },
   operationalCapabilities: [
     {
       code: 'ICR',
-      title: 'Representación regulatoria y aduanera',
-      description: 'DIAN, organismos RETIE, SIC y MinCIT/VUCE.',
+      title: 'International Compliance Representative',
+      description: 'Colombian Customs, organismos RETIE, SIC y MinCIT/VUCE.',
     },
     {
       code: 'IOR / EOR',
@@ -495,7 +495,7 @@ export const solarDataEn: SolarPageData = {
   meta: {
     title: 'Solar RMA & Warranty Logistics in Colombia | LET Group',
     description:
-      'Cut solar downtime in Colombia: swap-ready FSL (Forward Stocking Location) stock, full RMA cycle, IOR/EOR and RETIE compliance for inverters, batteries, BESS and trackers.',
+      'Cut solar downtime in Colombia: swap-ready FSL (Forward Stocking Location) stock, full RMA cycle, IOR/EOR and RETIE (Colombian Technical Regulation for Electrical Installations) compliance for inverters, batteries, BESS and trackers.',
   },
   hero: {
     tags: ['INVERTERS', 'BATTERIES', 'BESS', 'SOLAR TRACKERS'],
@@ -694,8 +694,8 @@ export const solarDataEn: SolarPageData = {
   operationalCapabilities: [
     {
       code: 'ICR',
-      title: 'Regulatory & Customs Representation',
-      description: 'ICR (International Compliance Representative): Colombian Customs, RETIE certification bodies, SIC, and MinCIT/VUCE.',
+      title: 'International Compliance Representative',
+      description: 'Colombian Customs, RETIE certification bodies, SIC, and MinCIT/VUCE.',
     },
     {
       code: 'IOR / EOR',

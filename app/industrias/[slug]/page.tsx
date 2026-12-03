@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import { client } from '../../../sanity/lib/client'
 import {
   INDUSTRY_PAGE_QUERY,
@@ -33,17 +33,20 @@ export async function generateStaticParams() {
     const industries = await client.fetch(ALL_INDUSTRIES_QUERY)
     if (Array.isArray(industries) && industries.length > 0) {
       return industries
-        .filter((ind: any) => ind?.slug?.current)
+        .filter((ind: any) => ind?.slug?.current && ind.slug.current !== 'energia-solar')
         .map((ind: any) => ({ slug: ind.slug.current }))
     }
   } catch (e) {
     // Graceful fallback
   }
-  return [{ slug: 'energia-solar' }]
+  return []
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
+  if (slug === 'energia-solar') {
+    permanentRedirect('/industries/solar-energy')
+  }
 
   let industryDoc: any = null
   let siteSettings: any = null
@@ -161,6 +164,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function IndustryDynamicPage({ params }: Props) {
   const { slug } = await params
+  if (slug === 'energia-solar') {
+    permanentRedirect('/industries/solar-energy')
+  }
 
   let industryDoc: any = null
   let siteSettings: any = null
@@ -272,7 +278,7 @@ export default async function IndustryDynamicPage({ params }: Props) {
         name: `Importer & Exporter of Record (IOR / EOR) — ${pageTitle}`,
         serviceType: 'Customs Brokerage and Foreign Trade',
         description:
-          'Legal and tax representation as Importer and Exporter of Record in Colombia for compliant entry of equipment and technology under DIAN regulations.',
+          'Legal and tax representation as Importer and Exporter of Record in Colombia for compliant entry of equipment and technology under Colombian Customs regulations.',
         provider: {
           '@id': 'https://letintl.com/#organization',
         },
@@ -287,7 +293,7 @@ export default async function IndustryDynamicPage({ params }: Props) {
         name: `After-Sales FSL Hub, Warranty Stock and Critical Spares — ${pageTitle}`,
         serviceType: 'Reverse Logistics and FSL Custody',
         description:
-          'FSL (Forward Stocking Location) contingency stock custody with serial-number traceability, swap replacement and re-export under DIAN customs regimes.',
+          'FSL (Forward Stocking Location) contingency stock custody with serial-number traceability, swap replacement and re-export under Colombian Customs regimes.',
         provider: {
           '@id': 'https://letintl.com/#organization',
         },

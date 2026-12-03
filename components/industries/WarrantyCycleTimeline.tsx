@@ -62,7 +62,7 @@ export default function WarrantyCycleTimeline({
       ? 'El compromiso ante la aduana lo asume LET PRO'
       : 'Customs accountability is assumed by LET PRO',
     description: isEs
-      ? 'LET PRO constituye y responde ante la DIAN por el compromiso de retorno de la parte o el equipo reparado o de reemplazo. El fabricante no necesita entidad local ni garantías aduaneras propias para operar su posventa en Colombia.'
+      ? 'LET PRO constituye y responde ante Colombian Customs por el compromiso de retorno de la parte o el equipo reparado o de reemplazo. El fabricante no necesita entidad local ni garantías aduaneras propias para operar su posventa en Colombia.'
       : 'LET PRO files and guarantees before Colombian Customs the legal return commitment for the repaired or replacement unit. The manufacturer requires neither a Colombian subsidiary nor local customs collateral to fulfill warranties.',
   }
 
@@ -213,16 +213,6 @@ export default function WarrantyCycleTimeline({
                     : ' Local inventory is replenished for the next eventuality.'}
                 </p>
               )}
-
-              {/* DIAN Callout */}
-              <div className={styles.calloutBox}>
-                <div className={styles.calloutTitleCol}>
-                  <h4 className={styles.calloutTitle}>{effectiveCallout.title}</h4>
-                </div>
-                <div className={styles.calloutTextCol}>
-                  <p className={styles.calloutDescription}>{effectiveCallout.description}</p>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -319,19 +309,19 @@ export default function WarrantyCycleTimeline({
               />
             ))}
           </div>
-
-          {/* Mobile callout */}
-          <ScrollReveal variant="up" delay={250}>
-            <div className={styles.calloutBox}>
-              <div className={styles.calloutTitleCol}>
-                <h4 className={styles.calloutTitle}>{effectiveCallout.title}</h4>
-              </div>
-              <div className={styles.calloutTextCol}>
-                <p className={styles.calloutDescription}>{effectiveCallout.description}</p>
-              </div>
-            </div>
-          </ScrollReveal>
         </div>
+
+        {/* Single shared customs accountability callout */}
+        <ScrollReveal variant="up" delay={200}>
+          <div className={styles.calloutBox}>
+            <div className={styles.calloutTitleCol}>
+              <h4 className={styles.calloutTitle}>{effectiveCallout.title}</h4>
+            </div>
+            <div className={styles.calloutTextCol}>
+              <p className={styles.calloutDescription}>{effectiveCallout.description}</p>
+            </div>
+          </div>
+        </ScrollReveal>
       </div>
     </Shell>
   )

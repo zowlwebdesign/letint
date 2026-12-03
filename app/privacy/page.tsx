@@ -8,7 +8,7 @@ import styles from './page.module.css'
 export const revalidate = 60
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | LET Group',
+  title: { absolute: 'Privacy Policy | LET Group' },
   description:
     'Review the official Privacy Policy of LET LOGISTICS INTERNATIONAL LLC (LET Group). Effective Date: November 21, 2026.',
   alternates: {
